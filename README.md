@@ -307,27 +307,13 @@ Result can be seen for both notification and inventory
 ![alt text](image-28.png)
 
 ### Answers
-  Pengujian dilakukan dengan mengirim beberapa event order kopi melalui Order Service, baik dari frontend maupun endpoint POST /orders. Contoh pengujian  
-  dilakukan dengan mengirim beberapa order secara berurutan, misalnya Latte, Cappuccino, dan Americano. Setiap order yang masuk akan diproses oleh Order  
-  Service, lalu service tersebut membuat event order_created dan mengirimkannya ke topic Kafka coffee_orders. Setelah event masuk ke Kafka, Notification  
-  Service dan Inventory Service akan mengonsumsi event yang sama secara terpisah sesuai consumer group masing-masing. Hasilnya, Notification Service      
-  menampilkan detail order baru, sedangkan Inventory Service mengurangi stok bahan seperti coffee_beans, milk, dan cups.
+  Pengujian dilakukan dengan mengirim beberapa event order kopi melalui Order Service, baik dari frontend maupun endpoint POST /orders. Contoh pengujian dilakukan dengan mengirim beberapa order secara berurutan, misalnya Latte, Cappuccino, dan Americano. Setiap order yang masuk akan diproses oleh Order Service, lalu service tersebut membuat event order_created dan mengirimkannya ke topic Kafka coffee_orders. Setelah event masuk ke Kafka, Notification Service dan Inventory Service akan mengonsumsi event yang sama secara terpisah sesuai consumer group masing-masing. Hasilnya, Notification Service menampilkan detail order baru, sedangkan Inventory Service mengurangi stok bahan seperti coffee_beans, milk, dan cups.
 
-  Mekanisme komunikasi asynchronous pada sistem ini bekerja dengan cara producer dan consumer tidak saling berhubungan secara langsung. Order Service     
-  tidak perlu menunggu Notification Service atau Inventory Service selesai bekerja. Tugas Order Service hanya mengirim event ke Kafka. Setelah event      
-  tersimpan di broker, Kafka akan meneruskan event tersebut ke service-service yang berlangganan topic tersebut. Dengan mekanisme ini, ketika beberapa    
-  event dikirim sekaligus, Kafka dapat menampung event terlebih dahulu, lalu masing-masing consumer memprosesnya sesuai alurnya sendiri. Jika salah satu  
-  consumer sedang mati atau terlambat aktif, event tetap tersimpan di Kafka dan bisa diproses saat consumer hidup kembali, selama offset consumer tersebut  belum melewati message yang ada.                                                                                                                        
+  Mekanisme komunikasi asynchronous pada sistem ini bekerja dengan cara producer dan consumer tidak saling berhubungan secara langsung. Order Service tidak perlu menunggu Notification Service atau Inventory Service selesai bekerja. Tugas Order Service hanya mengirim event ke Kafka. Setelah event tersimpan di broker, Kafka akan meneruskan event tersebut ke service-service yang berlangganan topic tersebut. Dengan mekanisme ini, ketika beberapa event dikirim sekaligus, Kafka dapat menampung event terlebih dahulu, lalu masing-masing consumer memprosesnya sesuai alurnya sendiri. Jika salah satu consumer sedang mati atau terlambat aktif, event tetap tersimpan di Kafka dan bisa diproses saat consumer hidup kembali, selama offset consumer tersebut  belum melewati message yang ada.                                                                                                                        
                                                                                                                                                           
-  Perbedaan utama dengan komunikasi request-response biasa adalah pada pola interaksi antar service. Pada request-response, sebuah service mengirim       
-  request langsung ke service lain dan biasanya harus menunggu response sebelum proses dianggap selesai. Artinya, kedua service lebih saling bergantung   
-  dan proses cenderung sinkron. Jika service tujuan lambat atau mati, maka service pengirim juga ikut terdampak. Sedangkan pada komunikasi asynchronous   
-  berbasis event, producer cukup mengirim event ke broker tanpa harus mengetahui kapan atau bagaimana consumer memprosesnya. Hal ini membuat sistem       
-  menjadi lebih longgar keterikatannya, lebih fleksibel, dan lebih tahan terhadap gangguan pada salah satu service.                                       
+  Perbedaan utama dengan komunikasi request-response biasa adalah pada pola interaksi antar service. Pada request-response, sebuah service mengirim request langsung ke service lain dan biasanya harus menunggu response sebelum proses dianggap selesai. Artinya, kedua service lebih saling bergantung dan proses cenderung sinkron. Jika service tujuan lambat atau mati, maka service pengirim juga ikut terdampak. Sedangkan pada komunikasi asynchronous berbasis event, producer cukup mengirim event ke broker tanpa harus mengetahui kapan atau bagaimana consumer memprosesnya. Hal ini membuat sistem menjadi lebih longgar keterikatannya, lebih fleksibel, dan lebih tahan terhadap gangguan pada salah satu service.                                       
                                                                                                                                                           
-  Kesimpulannya, dari hasil pengujian beberapa event dapat dilihat bahwa komunikasi asynchronous memungkinkan satu event diproses oleh banyak service     
-  secara independen tanpa blocking. Pendekatan ini berbeda dari request-response biasa karena tidak mengharuskan producer menunggu balasan langsung dari  
-  service lain, sehingga lebih cocok untuk sistem microservices yang membutuhkan skalabilitas dan loose coupling.  
+  Kesimpulannya, dari hasil pengujian beberapa event dapat dilihat bahwa komunikasi asynchronous memungkinkan satu event diproses oleh banyak service secara independen tanpa blocking. Pendekatan ini berbeda dari request-response biasa karena tidak mengharuskan producer menunggu balasan langsung dari service lain, sehingga lebih cocok untuk sistem microservices yang membutuhkan skalabilitas dan loose coupling.  
 
 
 ### Disclaimer Penggunaan AI: 
