@@ -1,0 +1,133 @@
+:root {
+  --cream-50: #fcf4e8;
+  --cream-100: #f1dec0;
+  --chocolate-500: #74462b;
+  --chocolate-700: #4c2b1b;
+  --chocolate-900: #24150d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Lato", sans-serif;
+  color: var(--chocolate-900);
+  background:
+    radial-gradient(circle at right top, rgba(116, 70, 43, 0.12), transparent 28%),
+    linear-gradient(150deg, #f8ecd6 0%, #ebd4ac 100%);
+}
+
+.page-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 56px;
+  display: grid;
+  gap: 24px;
+}
+
+.hero-card,
+.inventory-card {
+  border-radius: 28px;
+  background: rgba(252, 244, 232, 0.84);
+  border: 1px solid rgba(76, 43, 27, 0.1);
+  box-shadow: 0 22px 48px rgba(36, 21, 13, 0.16);
+}
+
+.hero-card {
+  padding: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: var(--chocolate-500);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 0.98;
+}
+
+.hero-card p:last-child {
+  margin-top: 16px;
+  max-width: 56ch;
+  line-height: 1.7;
+}
+
+.hero-card code {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(116, 70, 43, 0.12);
+}
+
+.inventory-card {
+  padding: 28px;
+}
+
+.card-head,
+.activity-head {
+  display: grid;
+  gap: 6px;
+}
+
+.activity-head {
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+#service-status,
+#last-order {
+  color: rgba(36, 21, 13, 0.72);
+}
+
+.inventory-grid {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.inventory-tile,
+.activity-item,
+.empty-state {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 250, 243, 0.96);
+  border: 1px solid rgba(76, 43, 27, 0.1);
+}
+
+.inventory-tile strong {
+  display: block;
+  font-size: 1.7rem;
+  margin-top: 8px;
+}
+
+.activity-list {
+  display: grid;
+  gap: 14px;
+}
+
+.activity-item p {
+  line-height: 1.6;
+}
+
+@media (min-width: 920px) {
+  .page-shell {
+    grid-template-columns: 0.88fr 1.12fr;
+    align-items: start;
+  }
+}
+

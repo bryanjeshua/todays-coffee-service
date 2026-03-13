@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Today's Coffee Orders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Coffee Shop Ordering System</p>
+        <h1>Fresh orders in.</h1>
+        <p class="hero-copy">
+          Place a coffee order from this page and enjoy the coffee!
+        </p>
+      </section>
+
+      <section class="form-card">
+        <div class="card-header">
+          <h2>Create an Order</h2>
+          <p>Order IDs are generated automatically by the Order Service.</p>
+        </div>
+
+        <form id="order-form" class="order-form">
+          <label>
+            Customer Name
+            <input
+              id="customer_name"
+              name="customer_name"
+              type="text"
+              placeholder="Budi"
+              required
+            />
+          </label>
+
+          <label>
+            Coffee Type
+            <select id="coffee_type" name="coffee_type" required>
+              <option value="Latte">Latte</option>
+              <option value="Cappuccino">Cappuccino</option>
+              <option value="Americano">Americano</option>
+              <option value="Mocha">Mocha</option>
+              <option value="Espresso">Espresso</option>
+            </select>
+          </label>
+
+          <label>
+            Size
+            <select id="size" name="size" required>
+              <option value="Small">Small</option>
+              <option value="Medium">Medium</option>
+              <option value="Large">Large</option>
+            </select>
+          </label>
+
+          <button type="submit">Send Order Event</button>
+        </form>
+
+        <div id="status" class="status-panel" aria-live="polite">
+          Waiting for a new order.
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

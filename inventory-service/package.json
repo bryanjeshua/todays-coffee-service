@@ -1,0 +1,13 @@
+{
+  "name": "inventory-service",
+  "version": "1.0.0",
+  "description": "Consumer service that manages coffee ingredient inventory",
+  "main": "consumer.js",
+  "scripts": {
+    "start": "node consumer.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "kafkajs": "^2.2.4"
+  }
+}

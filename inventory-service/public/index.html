@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Service Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Inventory Service</p>
+        <h1>Stock to every coffee .</h1>
+        <p class="hero-copy">
+          This dashboard shows the current inventory levels and recent activity
+          of the Inventory Service. </p>
+      </section>
+
+      <section class="inventory-card">
+        <div class="card-head">
+          <h2>Current Inventory</h2>
+          <p id="service-status">Loading...</p>
+        </div>
+
+        <div id="inventory-grid" class="inventory-grid"></div>
+
+        <div class="activity-head">
+          <h2>Recent Activity</h2>
+          <p id="last-order">No orders processed yet.</p>
+        </div>
+
+        <div id="activity-list" class="activity-list">
+          <article class="empty-state">No inventory activity yet.</article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

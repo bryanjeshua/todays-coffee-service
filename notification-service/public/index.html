@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notification Service Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro-card">
+        <p class="eyebrow">Notification Service</p>
+        <h1>Alerts for fresh coffee orders.</h1>
+        <p>
+          This dashboard shows the latest order events consumed by the
+          notification service.
+        </p>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>Service Status</h2>
+          <p id="service-status">Loading...</p>
+        </div>
+
+        <div id="notifications" class="notification-list">
+          <article class="empty-state">No notifications received yet.</article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
